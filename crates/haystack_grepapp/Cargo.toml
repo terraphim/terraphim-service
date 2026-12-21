@@ -1,0 +1,34 @@
+[package]
+name = "grepapp_haystack"
+version.workspace = true
+edition.workspace = true
+authors = ["Terraphim <team@terraphim.ai>"]
+description = "Grep.app integration for searching code across GitHub repositories"
+documentation = "https://terraphim.ai"
+homepage = "https://terraphim.ai"
+license = "MIT"
+repository = "https://github.com/terraphim/terraphim-ai"
+keywords = ["ai", "grep", "github", "code-search", "haystack"]
+readme = "../../README.md"
+
+[dependencies]
+haystack_core = { path = "../haystack_core", version = "=3.1.1" }
+terraphim_types = { version = "=3.1.1", features = ["http-client"] }
+reqwest = { workspace = true, features = ["json", "rustls"] }
+rustls = { workspace = true }
+
+tokio = { workspace = true, features = ["full"] }
+
+serde = { workspace = true, features = ["derive"] }
+
+serde_json = { workspace = true }
+
+anyhow = { workspace = true, features = ["std"] }
+
+url = "2.5"
+tracing = { workspace = true }
+
+
+[dev-dependencies]
+wiremock = "0.6.4"
+tokio-test = "0.4"

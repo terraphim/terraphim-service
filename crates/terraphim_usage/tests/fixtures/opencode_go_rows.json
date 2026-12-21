@@ -1,0 +1,4 @@
+[
+  {"role": "user", "count": 4, "total_cost": 0, "input_tokens": 100, "output_tokens": 0},
+  {"role": "assistant", "count": 3, "total_cost": 1.5, "input_tokens": 900, "output_tokens": 450}
+]

@@ -1,0 +1,8 @@
+{
+  "baseResp": {"status_code": 0, "status_msg": "success"},
+  "modelRemains": [
+    {"current_interval_total_count": 300, "current_interval_usage_count": 180, "current_interval_remaining_count": 120,
+     "start_time": "1712000000", "end_time": "1712018000", "current_subscribe_title": "Coding Plan Pro"},
+    {"current_interval_total_count": 100, "current_interval_remaining_count": 30}
+  ]
+}

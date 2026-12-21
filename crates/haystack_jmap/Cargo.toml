@@ -1,0 +1,68 @@
+[package]
+name = "haystack_jmap"
+version = "3.1.1"
+edition.workspace = true
+description = "Terraphim JMAP mail connector for haystack, CLI, MCP and ACP clients"
+documentation = "https://terraphim.ai"
+homepage = "https://terraphim.ai"
+repository = "https://git.terraphim.cloud/terraphim/terraphim-service"
+keywords = ["ai", "jmap", "haystack", "email", "search"]
+license = "MIT"
+readme = "README.md"
+
+[features]
+mcp = ["dep:rmcp"]
+acp = ["dep:agent-client-protocol", "dep:async-trait", "dep:tokio-util", "dep:uuid"]
+
+[dependencies]
+base64 = "0.22"
+uuid = { workspace = true, optional = true }
+mime = "0.3"
+percent-encoding = "2.3"
+schemars = "0.8.22"
+rmcp = { version = "=3.12.0", default-features = false, features = ["server", "transport-io"], optional = true }
+agent-client-protocol = { version = "=0.10.4", optional = true }
+async-trait = { workspace = true, optional = true }
+tokio-util = { version = "0.7", features = ["compat"], optional = true }
+haystack_core = { path = "../haystack_core", version = "=3.1.1" }
+terraphim_types = { version = "=3.1.1", features = ["http-client"] }
+reqwest = { workspace = true, features = ["json", "rustls"] }
+rustls = { workspace = true }
+
+tokio = { workspace = true, features = ["full"] }
+
+serde = { workspace = true, features = ["derive"] }
+
+serde_json = { workspace = true }
+
+anyhow = { workspace = true, features = ["std"] }
+
+clap = { version = "4.5", features = ["derive", "string"] }
+log = { workspace = true }
+
+env_logger = "0.11"
+
+[dev-dependencies]
+# The JMAP digital twin the offline tests run against (terraphim/digital-twins).
+# Pinned to an exact revision; tests/common/mod.rs serves its router on a real
+# loopback port.
+twin-jmap = { git = "https://git.terraphim.cloud/terraphim/digital-twins.git", rev = "6e19d4f9c5174954656dad8d3f0d19d9cfb28abd" }
+axum = "0.8"
+
+[lib]
+name = "haystack_jmap"
+path = "src/lib.rs"
+
+[[bin]]
+name = "jmap_search"
+path = "src/main.rs"
+
+[[bin]]
+name = "jmap-mcp"
+path = "src/bin/jmap-mcp.rs"
+required-features = ["mcp"]
+
+[[bin]]
+name = "jmap-acp"
+path = "src/bin/jmap-acp.rs"
+required-features = ["acp"]

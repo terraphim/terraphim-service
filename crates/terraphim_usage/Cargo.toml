@@ -1,0 +1,43 @@
+[package]
+name = "terraphim_usage"
+version = "3.1.1"
+edition.workspace = true
+description = "Usage tracking and analytics for Terraphim AI"
+documentation = "https://terraphim.ai"
+homepage = "https://terraphim.ai"
+repository = "https://github.com/terraphim/terraphim-ai"
+keywords = ["ai", "usage", "tracking", "analytics", "metrics"]
+license = "Apache-2.0 OR MIT"
+readme = "../../README.md"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+jiff = "0.2"
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+reqwest = { workspace = true, optional = true }
+rustls = { workspace = true, optional = true }
+tokio = { workspace = true }
+clap = { version = "4.5", features = ["derive"], optional = true }
+colored = { version = "2.1", optional = true }
+indicatif = { version = "0.17", optional = true }
+tracing = { workspace = true }
+
+async-trait = { workspace = true }
+toml = "0.8"
+
+which = "6.0"
+# Storage through ProfileStore and Persistable::load_from_profile: usage never
+# names an opendal type (terraphim-ai#3720, opendal minimisation).
+terraphim_persistence = { version = "=3.1.1", optional = true }
+terraphim_types = { workspace = true }
+terraphim_settings = { version = "=3.1.1" }
+terraphim_ccusage = { path = "../terraphim_ccusage", version = "=3.1.1", optional = true }
+
+[features]
+default = ["persistence", "providers"]
+persistence = ["dep:terraphim_persistence"]
+cli = ["dep:clap", "dep:colored", "dep:indicatif"]
+providers = ["dep:reqwest", "dep:rustls", "dep:terraphim_ccusage", "terraphim_types/http-client"]

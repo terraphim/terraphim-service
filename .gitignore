@@ -1,0 +1,4 @@
+/target
+
+# Local cachebro sqlite (must never be committed)
+.cachebro/

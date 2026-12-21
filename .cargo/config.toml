@@ -1,0 +1,3 @@
+[registry]
+global-credential-providers = ["cargo:token"]
+

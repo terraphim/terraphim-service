@@ -1,0 +1,41 @@
+name: native-ci
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: terraphim-native
+    steps:
+      # Release train (on train-3.1 without --release, which refuses the branch-only patches): every member at the train version, exact
+      # requirements between train crates (terraphim/terraphim-ai#3720).
+      - run: bash scripts/train-check.sh
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --features haystack_jmap/mcp,haystack_jmap/acp,terraphim_middleware/mcp-rust-sdk -- -D warnings
+      - run: cargo build --workspace
+      # grep.app is off by default (feature `grepapp`, terraphim-service#111). The
+      # workspace steps never enable it, so build, lint and test the gated code
+      # here. Only the network-free grepapp_feature test runs. The library tests
+      # are compiled, not run: with the feature, two grep_app.rs unit tests call
+      # the real grep.app.
+      - run: cargo clippy -p terraphim_middleware --all-targets --features grepapp -- -D warnings
+      - run: cargo test -p terraphim_middleware --features grepapp --lib --no-run
+      - run: cargo test -p terraphim_middleware --features grepapp --test grepapp_feature --no-fail-fast
+      # Build and verify the normalised archives with the candidate dependency
+      # versions. Terraphim dependencies resolve from crates.io (terraphim-ai#3720);
+      # Every in-workspace dependency of middleware and service that may carry an
+      # unpublished version is listed (haystack_core, haystack_jmap and
+      # session-analyzer are optional dependencies of middleware; router is enabled
+      # by default in service), so cargo verifies them through its local overlay.
+      # grepapp_haystack is a 3.0.0 train member too, and an optional dependency
+      # of middleware, so it is no longer "unchanged and already published"
+      # (terraphim-service#111).
+      # The runners redirect crates.io to terraphim-mirror. Under that source
+      # replacement cargo only overlays unpublished packages when the target
+      # registry is the replacement itself, so name terraphim-mirror here. The
+      # archives still declare plain crates.io dependencies; nothing is published.
+      # train-3.1 only (owner decision (a), terraphim-ai#3720): the package steps
+      # cannot run before the train publishes; the integration gate runs them.
+      # The release merge restores them; train-check --release enforces it.
+      - run: bash scripts/train-gate-pointer.sh
+      # Include all targets after the 2026-07-31 regression (terraphim/terraphim-agents#91).
+      - run: cargo test --workspace --all-targets --features haystack_jmap/mcp,haystack_jmap/acp,terraphim_middleware/mcp-rust-sdk --no-fail-fast

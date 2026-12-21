@@ -1,0 +1,7 @@
+{
+  "daily": [
+    {"date": "2026-12-08", "inputTokens": 600, "outputTokens": 400, "totalTokens": 1000, "totalCost": 1.25},
+    {"date": "2026-12-09", "inputTokens": 1500, "outputTokens": 500, "totalTokens": 2000, "totalCost": 2.5},
+    {"date": "2026-12-10", "inputTokens": 300, "outputTokens": 200, "totalTokens": 500, "costUSD": 0.75}
+  ]
+}

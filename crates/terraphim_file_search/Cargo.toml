@@ -1,0 +1,47 @@
+[package]
+name = "terraphim_file_search"
+version = "3.1.1"
+edition.workspace = true
+authors = ["Terraphim Contributors"]
+description = "Knowledge-graph scored file search integration for Terraphim AI"
+documentation = "https://terraphim.ai"
+homepage = "https://terraphim.ai"
+repository = "https://github.com/terraphim/terraphim-ai"
+keywords = ["file-search", "knowledge-graph", "scoring", "automata"]
+license = "Apache-2.0"
+readme = "../../README.md"
+
+[dependencies]
+terraphim_automata = { version = "=3.1.1" }
+terraphim_types = { version = "=3.1.1" }
+fff-search = { version = "=0.11.0" }
+# fff-notify-debouncer-full 0.9.4 (via fff-search 0.8.4) requires notify ^9.0.0-rc.4 but does not
+# build against notify 9.0.0 final (API change). Exact pin of that 9.x line until it supports
+# 9.0.0; see #68. Renamed because this crate uses notify 8 directly.
+notify-9-pin = { package = "notify", version = "=9.0.0-rc.4" }
+
+ahash = "0.8"
+parking_lot = "0.12"
+tracing = { workspace = true }
+
+notify = "8"
+notify-debouncer-full = "0.6"
+
+[features]
+# zlob: fff-core's Zig-compiled glob matcher. Default so fff-core's build.rs
+# CI-detection panic branch is never reached. Requires `zig` on PATH at
+# build time (installed on bigbox, the rust-ci VM image, and local Mac dev
+# machines via homebrew). On Darwin, see .cargo/config.toml for the
+# `-undefined dynamic_lookup` linker workaround.
+default = []
+zlob = ["fff-search/zlob"]
+
+[dev-dependencies]
+tokio = { workspace = true }
+criterion = { version = "0.5", features = ["html_reports"] }
+tempfile = { workspace = true }
+
+
+[[bench]]
+name = "kg_scoring"
+harness = false

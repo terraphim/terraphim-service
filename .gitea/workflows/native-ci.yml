@@ -6,9 +6,9 @@ jobs:
   build:
     runs-on: terraphim-native
     steps:
-      # Release train (on train-3.1 without --release, which refuses the branch-only patches): every member at the train version, exact
+      # Release train 3.0.0: every member at the train version, exact
       # requirements between train crates (terraphim/terraphim-ai#3720).
-      - run: bash scripts/train-check.sh
+      - run: bash scripts/train-check.sh --release
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets --features haystack_jmap/mcp,haystack_jmap/acp,terraphim_middleware/mcp-rust-sdk -- -D warnings
       - run: cargo build --workspace
@@ -33,9 +33,7 @@ jobs:
       # replacement cargo only overlays unpublished packages when the target
       # registry is the replacement itself, so name terraphim-mirror here. The
       # archives still declare plain crates.io dependencies; nothing is published.
-      # train-3.1 only (owner decision (a), terraphim-ai#3720): the package steps
-      # cannot run before the train publishes; the integration gate runs them.
-      # The release merge restores them; train-check --release enforces it.
-      - run: bash scripts/train-gate-pointer.sh
+      - run: cargo package --registry terraphim-mirror -p haystack_core -p haystack_jmap -p terraphim-session-analyzer -p terraphim_file_search -p terraphim_router -p terraphim_middleware -p terraphim_service
+      - run: bash -c 'python3 scripts/check-packaged-consumer.py'
       # Include all targets after the 2026-07-31 regression (terraphim/terraphim-agents#91).
       - run: cargo test --workspace --all-targets --features haystack_jmap/mcp,haystack_jmap/acp,terraphim_middleware/mcp-rust-sdk --no-fail-fast

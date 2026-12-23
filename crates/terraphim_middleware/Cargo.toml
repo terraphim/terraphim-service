@@ -1,6 +1,6 @@
 [package]
 name = "terraphim_middleware"
-version = "3.1.1"
+version = "3.1.2"
 edition = "2021"
 authors = ["Terraphim Contributors"]
 description = "Terraphim middleware for searching haystacks"
@@ -14,16 +14,16 @@ readme = "../../README.md"
 
 [dependencies]
 # This config release exposes the same crates.io types and RoleGraph as this service.
-terraphim_config = { version = "=3.1.1" }
-terraphim_rolegraph = { version = "=3.1.1" }
-terraphim_automata = { version = "=3.1.1", default-features = false, features = ["tokio-runtime"] }
-terraphim_types = { version = "=3.1.1", default-features = false, features = ["http-client"] }
-terraphim_persistence = { version = "=3.1.1" }
-haystack_jmap = { path = "../haystack_jmap", version = "=3.1.1", optional = true }
+terraphim_config = { version = "=3.1.2" }
+terraphim_rolegraph = { version = "=3.1.2" }
+terraphim_automata = { version = "=3.1.2", default-features = false, features = ["tokio-runtime"] }
+terraphim_types = { version = "=3.1.2", default-features = false, features = ["http-client"] }
+terraphim_persistence = { version = "=3.1.2" }
+haystack_jmap = { path = "../haystack_jmap", version = "=3.1.2", optional = true }
 # NOTE: Atomic Data Server commented out for crates.io publishing (not published yet)
 # terraphim_atomic_client = { path = "../terraphim_atomic_client", version = "1.0.0", features = ["native"], optional = true }
-grepapp_haystack = { path = "../haystack_grepapp", version = "=3.1.1", optional = true }
-terraphim-session-analyzer = { path = "../terraphim-session-analyzer", version = "=3.1.1", features = ["connectors"], optional = true }
+grepapp_haystack = { path = "../haystack_grepapp", version = "=3.1.2", optional = true }
+terraphim-session-analyzer = { path = "../terraphim-session-analyzer", version = "=3.1.2", features = ["connectors"], optional = true }
 jiff = { version = "0.2", optional = true }
 home = { version = "0.5", optional = true }
 
@@ -44,7 +44,7 @@ async-trait = { workspace = true }
 # Exact: src/indexer/fff.rs copies fff-search 0.11.0's private
 # FRESH_MMAP_THRESHOLD; a bump must recheck that constant (service #98 P2).
 fff-search = { version = "=0.11.0" }
-terraphim_file_search = { path = "../terraphim_file_search", version = "=3.1.1" }
+terraphim_file_search = { path = "../terraphim_file_search", version = "=3.1.2" }
 
 url = "2.5"
 urlencoding = "2.1"
@@ -55,8 +55,8 @@ scraper = "0.25.0"
 rmcp = { version = "=3.12.0", default-features = false, features = ["client", "transport-child-process"], optional = true }
 
 [dev-dependencies]
-terraphim_persistence = { version = "=3.1.1", features = ["memory"] }
-terraphim_settings = { version = "=3.1.1" }
+terraphim_persistence = { version = "=3.1.2", features = ["memory"] }
+terraphim_settings = { version = "=3.1.2" }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 
 futures = "0.3"

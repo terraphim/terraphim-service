@@ -1,6 +1,6 @@
 [package]
 name = "terraphim_file_search"
-version = "3.1.1"
+version = "3.1.2"
 edition.workspace = true
 authors = ["Terraphim Contributors"]
 description = "Knowledge-graph scored file search integration for Terraphim AI"
@@ -12,8 +12,8 @@ license = "Apache-2.0"
 readme = "../../README.md"
 
 [dependencies]
-terraphim_automata = { version = "=3.1.1" }
-terraphim_types = { version = "=3.1.1" }
+terraphim_automata = { version = "=3.1.2" }
+terraphim_types = { version = "=3.1.2" }
 fff-search = { version = "=0.11.0" }
 # fff-notify-debouncer-full 0.9.4 (via fff-search 0.8.4) requires notify ^9.0.0-rc.4 but does not
 # build against notify 9.0.0 final (API change). Exact pin of that 9.x line until it supports

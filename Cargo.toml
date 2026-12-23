@@ -15,7 +15,7 @@ members = [
 ]
 
 [workspace.package]
-version = "3.1.1"
+version = "3.1.2"
 edition = "2024"
 authors = ["Terraphim Team <team@terraphim.ai>"]
 documentation = "https://terraphim.ai"
@@ -41,25 +41,10 @@ tempfile = "3.27"
 # pinning rustls 0.23.49 and rustls-webpki 0.103.17 (terraphim-ai#3720).
 rustls = { version = "0.23.49", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
 rustls-webpki = "0.103.17"
-terraphim_types = { version = "=3.1.1" }
+terraphim_types = { version = "=3.1.2" }
 
 [profile.release]
 panic = "unwind"
 lto = false
 codegen-units = 1
 opt-level = 3
-
-[patch.crates-io]
-# Branch-only (train-3.1): lower-layer train crates at 3.1.1, before they
-# publish. Removed in the release merge to main; train-check --release
-# enforces it.
-terraphim_types = { git = "https://git.terraphim.cloud/terraphim/terraphim-core", branch = "train-3.1" }
-terraphim-markdown-parser = { git = "https://git.terraphim.cloud/terraphim/terraphim-core", branch = "train-3.1" }
-terraphim_automata = { git = "https://git.terraphim.cloud/terraphim/terraphim-core", branch = "train-3.1" }
-terraphim_rolegraph = { git = "https://git.terraphim.cloud/terraphim/terraphim-core", branch = "train-3.1" }
-terraphim_rolegraph_core = { git = "https://git.terraphim.cloud/terraphim/terraphim-core", branch = "train-3.1" }
-terraphim_config = { git = "https://git.terraphim.cloud/terraphim/terraphim-config-persistence", branch = "train-3.1" }
-terraphim_persistence = { git = "https://git.terraphim.cloud/terraphim/terraphim-config-persistence", branch = "train-3.1" }
-terraphim_settings = { git = "https://git.terraphim.cloud/terraphim/terraphim-config-persistence", branch = "train-3.1" }
-terraphim_store = { git = "https://git.terraphim.cloud/terraphim/terraphim-config-persistence", branch = "train-3.1" }
-terraphim_store_core = { git = "https://git.terraphim.cloud/terraphim/terraphim-config-persistence", branch = "train-3.1" }

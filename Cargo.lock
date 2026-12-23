@@ -1849,7 +1849,7 @@ dependencies = [
 
 [[package]]
 name = "grepapp_haystack"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "anyhow",
  "haystack_core",
@@ -1954,7 +1954,7 @@ dependencies = [
 
 [[package]]
 name = "haystack_core"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "terraphim_types",
  "tokio",
@@ -1962,7 +1962,7 @@ dependencies = [
 
 [[package]]
 name = "haystack_jmap"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "agent-client-protocol",
  "anyhow",
@@ -4846,8 +4846,9 @@ dependencies = [
 
 [[package]]
 name = "terraphim-markdown-parser"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-core?branch=train-3.1#4668333d4bd6325b571795ddfea6179683847db2"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "55821f880e8d8ad9a921f7b45fc8734263eb2cc0f9da1cc02411f5e868640e42"
 dependencies = [
  "markdown",
  "serde",
@@ -4858,7 +4859,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim-session-analyzer"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "aho-corasick",
  "anyhow",
@@ -4897,8 +4898,9 @@ dependencies = [
 
 [[package]]
 name = "terraphim_automata"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-core?branch=train-3.1#4668333d4bd6325b571795ddfea6179683847db2"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7b13a7b26de353a92010c6b0806b373b15619e59aea98d2a8732c7067ca6aa7c"
 dependencies = [
  "ahash",
  "aho-corasick",
@@ -4922,7 +4924,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim_ccusage"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "chrono",
  "serde",
@@ -4935,8 +4937,9 @@ dependencies = [
 
 [[package]]
 name = "terraphim_config"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-config-persistence?branch=train-3.1#ea2b97c9429039620a2e7690bf028bf64ae733c3"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86d7c1ca845f2b8f9b4a2b4d023208b6c28d741de092d39d996c7122a890ecfb"
 dependencies = [
  "ahash",
  "anyhow",
@@ -4964,7 +4967,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim_file_search"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "ahash",
  "criterion 0.5.1",
@@ -4982,7 +4985,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim_middleware"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "ahash",
  "async-trait",
@@ -5024,8 +5027,9 @@ dependencies = [
 
 [[package]]
 name = "terraphim_persistence"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-config-persistence?branch=train-3.1#ea2b97c9429039620a2e7690bf028bf64ae733c3"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "248b33e2eeabf077007323f3dabbfe90622a5c94560f52d123a66fd6ed386f1d"
 dependencies = [
  "async-once-cell",
  "async-trait",
@@ -5043,8 +5047,9 @@ dependencies = [
 
 [[package]]
 name = "terraphim_rolegraph"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-core?branch=train-3.1#4668333d4bd6325b571795ddfea6179683847db2"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc714d9d58132d86bc2383422ca2465c7e015bcbca401f2f49cb04669faa7003"
 dependencies = [
  "ahash",
  "aho-corasick",
@@ -5066,8 +5071,9 @@ dependencies = [
 
 [[package]]
 name = "terraphim_rolegraph_core"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-core?branch=train-3.1#4668333d4bd6325b571795ddfea6179683847db2"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cc9217f858e25991e2819e26f478dacceaff5d3938b69f7fd0dcb0c667c858c4"
 dependencies = [
  "ahash",
  "serde",
@@ -5078,7 +5084,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim_router"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "async-trait",
  "chrono",
@@ -5104,7 +5110,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim_service"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "ahash",
  "anyhow",
@@ -5141,8 +5147,9 @@ dependencies = [
 
 [[package]]
 name = "terraphim_settings"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-config-persistence?branch=train-3.1#ea2b97c9429039620a2e7690bf028bf64ae733c3"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f3fe09646d8d25e5cf6cbb4cdcc3adb5e5471aec4f8c55413209fc16533ca2af"
 dependencies = [
  "directories",
  "log",
@@ -5154,7 +5161,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim_spawner"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "chrono",
  "nix 0.27.1",
@@ -5174,21 +5181,24 @@ dependencies = [
 
 [[package]]
 name = "terraphim_store"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-config-persistence?branch=train-3.1#ea2b97c9429039620a2e7690bf028bf64ae733c3"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "da5e749705d3a1c16ef6398ba88499a96d5d861e4faf76fd57ed98a8493afd75"
 dependencies = [
  "terraphim_store_core",
 ]
 
 [[package]]
 name = "terraphim_store_core"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-config-persistence?branch=train-3.1#ea2b97c9429039620a2e7690bf028bf64ae733c3"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec45c97acff0d1d4fef2a98a5441372e70338c36f7007cf5790d36387e03db30"
 
 [[package]]
 name = "terraphim_types"
-version = "3.1.1"
-source = "git+https://git.terraphim.cloud/terraphim/terraphim-core?branch=train-3.1#4668333d4bd6325b571795ddfea6179683847db2"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac545fb700df46b604e1114b14dc3eeb57ac43888bca652b0e460528ca098769"
 dependencies = [
  "ahash",
  "anyhow",
@@ -5209,7 +5219,7 @@ dependencies = [
 
 [[package]]
 name = "terraphim_usage"
-version = "3.1.1"
+version = "3.1.2"
 dependencies = [
  "anyhow",
  "async-trait",

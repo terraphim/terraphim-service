@@ -1,6 +1,6 @@
 [package]
 name = "terraphim_ccusage"
-version = "3.1.1"
+version = "3.1.2"
 edition.workspace = true
 description = "Claude Code usage tracking for Terraphim AI"
 documentation = "https://terraphim.ai"

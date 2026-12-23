@@ -1,6 +1,6 @@
 [package]
 name = "haystack_jmap"
-version = "3.1.1"
+version = "3.1.2"
 edition.workspace = true
 description = "Terraphim JMAP mail connector for haystack, CLI, MCP and ACP clients"
 documentation = "https://terraphim.ai"
@@ -24,8 +24,8 @@ rmcp = { version = "=3.12.0", default-features = false, features = ["server", "t
 agent-client-protocol = { version = "=0.10.4", optional = true }
 async-trait = { workspace = true, optional = true }
 tokio-util = { version = "0.7", features = ["compat"], optional = true }
-haystack_core = { path = "../haystack_core", version = "=3.1.1" }
-terraphim_types = { version = "=3.1.1", features = ["http-client"] }
+haystack_core = { path = "../haystack_core", version = "=3.1.2" }
+terraphim_types = { version = "=3.1.2", features = ["http-client"] }
 reqwest = { workspace = true, features = ["json", "rustls"] }
 rustls = { workspace = true }
 

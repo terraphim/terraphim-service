@@ -1,6 +1,6 @@
 [package]
 name = "terraphim_spawner"
-version = "3.1.1"
+version = "3.1.2"
 edition = "2021"
 authors = ["Terraphim Team <team@terraphim.ai>"]
 description = "Agent spawner for Terraphim with health checking and output capture"
@@ -13,7 +13,7 @@ readme = "../../README.md"
 
 [dependencies]
 # Terraphim internal crates
-terraphim_types = { version = "=3.1.1" }
+terraphim_types = { version = "=3.1.2" }
 
 # Core dependencies
 tokio = { workspace = true, features = ["full"] }

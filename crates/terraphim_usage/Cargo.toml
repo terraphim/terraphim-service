@@ -1,6 +1,6 @@
 [package]
 name = "terraphim_usage"
-version = "3.1.1"
+version = "3.1.2"
 edition.workspace = true
 description = "Usage tracking and analytics for Terraphim AI"
 documentation = "https://terraphim.ai"
@@ -31,10 +31,10 @@ toml = "0.8"
 which = "6.0"
 # Storage through ProfileStore and Persistable::load_from_profile: usage never
 # names an opendal type (terraphim-ai#3720, opendal minimisation).
-terraphim_persistence = { version = "=3.1.1", optional = true }
+terraphim_persistence = { version = "=3.1.2", optional = true }
 terraphim_types = { workspace = true }
-terraphim_settings = { version = "=3.1.1" }
-terraphim_ccusage = { path = "../terraphim_ccusage", version = "=3.1.1", optional = true }
+terraphim_settings = { version = "=3.1.2" }
+terraphim_ccusage = { path = "../terraphim_ccusage", version = "=3.1.2", optional = true }
 
 [features]
 default = ["persistence", "providers"]
